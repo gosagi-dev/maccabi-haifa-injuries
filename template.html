@@ -69,6 +69,18 @@ footer{text-align:center;padding:20px;font-size:.85rem;color:#4a5d6e}footer a{co
 .curwrap h2{margin:0 0 8px;font-size:1.15rem}.curwrap .tw{overflow-x:auto;background:#fff;border-radius:16px;box-shadow:0 2px 10px #0001}
 .curwrap table{min-width:720px}.curwrap tr.rowlink{cursor:pointer}.curwrap tr.rowlink:hover td{background:#e8f5ec}
 .curwrap td a{color:var(--g);font-weight:700;cursor:pointer}
+
+.dash{max-width:1200px;margin:26px auto 0;padding:0 24px}.dash h2{margin:0 0 4px;font-size:1.15rem}.dash .sub{margin:0 0 12px;color:#455a64;font-size:.9rem}
+.dash .box{background:#fff;border-radius:16px;box-shadow:0 2px 10px #0001;padding:16px 18px}
+.dtiles{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.dtile{flex:1 1 140px;background:#f2f7f3;border-radius:12px;padding:10px 12px}.dtile b{display:block;font-size:1.5rem;color:var(--gd)}.dtile span{font-size:.82rem;color:#37474f}
+.drow{display:grid;grid-template-columns:200px 1fr 190px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #e3ebe5;cursor:pointer}.drow:hover{background:#f6faf7}
+.drow .who b{display:block;color:var(--g)}.drow .who span{font-size:.8rem;color:#455a64}
+.dtrack{position:relative;height:26px;background:#eceff1;border-radius:6px}.dfc{position:absolute;top:5px;height:16px;background:#90caf9;border-radius:4px;min-width:4px}
+.dact{position:absolute;top:0;height:26px;width:4px;border-radius:2px;transform:translateX(-2px)}.dpend{position:absolute;top:12px;height:2px;background:#546e7a}
+.dv{font-size:.85rem;font-weight:700}.dv small{display:block;font-weight:400;color:#455a64}
+.v-in{color:#1b5e20}.v-late{color:#b71c1c}.v-early{color:#0d47a1}.v-pend{color:#455a64}
+.dkey{display:flex;flex-wrap:wrap;gap:14px;font-size:.78rem;color:#455a64;margin:10px 0 0}.dkey i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle;margin-inline-end:4px}
+@media(max-width:700px){.drow{grid-template-columns:1fr}}
 .legend{font-size:.78rem;color:#567;margin:8px 0 0}
 .kb{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 7px;border-radius:8px;margin-inline-end:5px;vertical-align:middle;color:#fff}
 .k-club{background:#0a6b34}.k-uri{background:#1565c0}.k-tm{background:#546e7a}.k-press{background:#b84d00}
@@ -93,6 +105,7 @@ footer{text-align:center;padding:20px;font-size:.85rem;color:#4a5d6e}footer a{co
 <header><h1>🟢 היסטורית פציעות מכבי חיפה</h1><p>לחץ על שחקן וקבל את היסטוריית הפציעות שלו במכבי חיפה</p><button type="button" class="calmbtn" id="calm" aria-pressed="false">עצור אנימציות</button></header>
 <main id="main" tabindex="-1">
 <section class="curwrap" id="cur"></section>
+<section class="dash" id="dash" aria-labelledby="dashh"></section>
 <div class="tools"><input id="q" type="search" aria-label="חיפוש שחקן" placeholder="חיפוש שחקן (שם בעברית, באנגלית או מספר)"><div class="chips" id="chips"></div><label class="tl2" for="sort">מיון לפי:</label><select id="sort"><option value="num">מספר חולצה</option><option value="hurt">פצועים קודם</option><option value="cnt">הכי הרבה פציעות</option><option value="days">הכי הרבה ימי היעדרות</option></select></div>
 <div class="grid" id="grid"></div>
 <dialog id="dlg" aria-labelledby="mname"><div class="mh"><button type="button" class="x" aria-label="סגור" onclick="dlg.close()"><span aria-hidden="true">✕</span></button><h2 id="mname"></h2><small id="msub"></small></div><div class="mb" id="mbody"></div></dialog>
@@ -143,6 +156,21 @@ function renderGrid(){grid.innerHTML='';const q=st.q.trim().toLowerCase();
 let L=PLAYERS.filter(p=>(!q||(p.he||'').toLowerCase().includes(q)||p.name.toLowerCase().includes(q)||String(p.num)===q)&&(st.f==='all'||(st.f==='hurt'&&current(p))||(st.f==='hist'&&p.inj.length)||(st.f==='clean'&&!p.inj.length)));
 const S={num:(a,b)=>(+a.num)-(+b.num),hurt:(a,b)=>(!!current(b)-!!current(a))||(+a.num)-(+b.num),cnt:(a,b)=>b.inj.length-a.inj.length||(+a.num)-(+b.num),days:(a,b)=>totDays(b)-totDays(a)||(+a.num)-(+b.num)};
 L.sort(S[st.s]);if(!L.length){grid.innerHTML='<div class="empty2">לא נמצאו שחקנים</div>';return}L.forEach(p=>grid.appendChild(cardOf(p)))}
+const CF={'Kenji Gorré|2025-07-31':{lo:28,hi:42,src:'המועדון: 4–6 שבועות',note:''},'Pedrão|2024-12-28':{lo:42,hi:60,src:'המועדון: חודש וחצי עד חודשיים',note:''},'Ali Mohamed|2025-12-29':{lo:42,hi:42,src:'המועדון: כ-6 שבועות עד חזרה לאימונים',note:'התחזית היא לחזרה לאימונים, והנתון בפועל הוא חזרה מהיעדרות מלאה, ולכן ההשוואה גסה'},'Pierre Cornud|2025-10-11':{lo:2,hi:2,src:'המועדון: חזרה לאימונים בעוד כיומיים',note:'התחזית היא לחזרה לאימונים, והנתון בפועל הוא חזרה מהיעדרות מלאה, ולכן ההשוואה גסה'},'Cédric Don|2026-10-09':{lo:50,hi:50,src:'המועדון: חזרה אחרי פגרת נובמבר (עד 28.11)',note:'התחזית נגזרת מהתאריך 28.11, אז זה תקרה ולא טווח'},'Yarin Levi|2025-11-05':{lo:28,hi:42,src:'המועדון: 4–6 שבועות',note:''},'Kenny Saief|2026-02-03':{lo:21,hi:21,src:'המועדון: כ-3 שבועות (כך דיווח אורי)',note:''},'Pierre Cornud|2023-02-13':{lo:10,hi:10,src:'המועדון: חזרה לאימונים מלאים בעוד 10 ימים',note:''}};
+const DD=864e5,dayDiff=(a,b)=>Math.round((new Date(b)-new Date(a))/DD);
+function renderDash(){const rows=[];let all=0;PLAYERS.forEach((p,pi)=>p.inj.forEach((i,ii)=>{all++;const f=CF[p.name+'|'+i.from];if(!f)return;
+let act=null,st='pend';if(i.to&&!i.unk&&i.to<=TODAY){act=parseInt(i.days)||dayDiff(i.from,i.to);const lo=f.lo*.9,hi=f.hi*1.1;st=act>hi?'late':act<lo?'early':'in'}
+const el=Math.max(0,dayDiff(i.from,TODAY));rows.push({p,pi,ii,i,f,act,st,el})}));
+rows.sort((a,b)=>b.i.from.localeCompare(a.i.from));
+const done=rows.filter(r=>r.act!=null),n=k=>done.filter(r=>r.st===k).length;
+const gap=done.length?Math.round(done.reduce((s,r)=>s+(r.act-(r.f.lo+r.f.hi)/2),0)/done.length):0;
+const max=Math.max(60,...rows.map(r=>Math.max(r.f.hi,r.act||0,r.i.unk?0:r.el)))*1.05;const pc=v=>(v/max*100).toFixed(1)+'%';
+const lab={in:['בטווח התחזית','v-in','#2e7d32'],late:['חזר מאוחר מהתחזית','v-late','#c62828'],early:['חזר מוקדם מהתחזית','v-early','#1565c0'],pend:['אין עדיין נתון על החזרה בפועל','v-pend','#546e7a']};
+const list=rows.map(r=>{const L=lab[r.st],fr=r.f.lo===r.f.hi?r.f.lo+' ימים':r.f.lo+'–'+r.f.hi+' ימים';
+const diff=r.act!=null?(r.act-r.f.hi>0&&r.st==='late'?'+'+(r.act-r.f.hi)+' ימים מעל הקצה העליון':r.st==='early'?(r.f.lo-r.act)+' ימים לפני הקצה התחתון':''):'';
+const bar=`<div class="dtrack" aria-hidden="true"><div class="dfc" style="inset-inline-start:${pc(r.f.lo)};width:${pc(Math.max(r.f.hi-r.f.lo,1))}"></div>${r.act!=null?`<div class="dact" style="inset-inline-start:${pc(r.act)};background:${L[2]}"></div>`:''}</div>`;
+return `<div class="drow" role="button" tabindex="0" onclick="show(PLAYERS[${r.pi}],${r.ii})" aria-label="${r.p.he||r.p.name}, ${fmt(r.i.from)}. תחזית ${fr}. ${r.act!=null?'בפועל '+r.act+' ימים. ':''}${L[0]}"><div class="who"><b>${r.p.he||r.p.name}</b><span>${HE[r.i.t]||r.i.t} · ${fmt(r.i.from)}</span></div>${bar}<div class="dv ${L[1]}">${L[0]}<small>תחזית: <bdi>${fr}</bdi>${r.act!=null?' · בפועל: '+r.act+' ימים':''}${diff?' ('+diff+')':''}</small>${r.f.note?`<small>${r.f.note}</small>`:''}</div></div>`}).join('');
+document.getElementById('dash').innerHTML=`<h2 id="dashh">מה המועדון אמר ומה קרה בפועל</h2><p class="sub">השוואה בין תחזית החזרה שהמועדון פרסם (בימים) לבין משך ההיעדרות בפועל, לפי Transfermarkt.</p><div class="box"><div class="dtiles"><div class="dtile"><b>${rows.length}</b><span>פציעות עם תחזית מספרית של המועדון, מתוך ${all}</span></div><div class="dtile"><b>${done.length}</b><span>עם נתון על החזרה בפועל</span></div><div class="dtile"><b>${n('in')}</b><span>בטווח התחזית</span></div><div class="dtile"><b>${n('late')}</b><span>חזרו מאוחר מהתחזית</span></div><div class="dtile"><b>${n('early')}</b><span>חזרו מוקדם מהתחזית</span></div></div>${list}<div class="dkey"><span><i style="background:#90caf9"></i>טווח התחזית של המועדון</span><span><i style="background:#2e7d32"></i>בפועל, בטווח</span><span><i style="background:#c62828"></i>בפועל, מאוחר</span><span><i style="background:#1565c0"></i>בפועל, מוקדם</span></div><p class="legend">סבילות של 10% לכל כיוון. רוב הפציעות לא כוללות תחזית מספרית של המועדון, ולכן המדגם קטן ואין להסיק ממנו מסקנה כללית. נתונים נכון ל־${DATA_DATE}</p></div>`;a11y(document.getElementById('dash'))}
 function renderCur(){const L=PLAYERS.filter(current).sort((a,b)=>current(b).from.localeCompare(current(a).from));const el=document.getElementById('cur');
 const rows=L.map(p=>{const c=current(p),e=ETA[p.name];const ret=e?e.d:(c.to?fmt(c.to):'לא ידוע');const k=e?kindSrc(e.src):'tm';
 return `<tr class="rowlink" onclick="show(PLAYERS[${PLAYERS.indexOf(p)}],${p.inj.indexOf(c)})"><td><a>${p.he||p.name}</a></td><td>${HE[c.t]||c.t}</td><td>${(REG[c.t]||['לא ידוע'])[0]}</td><td>${fmt(c.from)}<br><span class="mut">לפני ${daysAgo(c.from)} ימים</span></td><td>${chip(k)}${ret}</td></tr>`}).join('');
@@ -165,7 +193,7 @@ document.getElementById('sort').onchange=e=>{st.s=e.target.value;renderGrid()};
 function a11y(root){root.querySelectorAll('tr[onclick]').forEach(r=>{r.tabIndex=0;r.setAttribute('role','button')})}
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role=button]:not(button)')){e.preventDefault();e.target.click()}});
 document.getElementById('calm').onclick=e=>{const on=document.body.classList.toggle('calm');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'הפעל אנימציות':'עצור אנימציות'};
-renderCur();renderGrid();a11y(document);
+renderCur();renderDash();renderGrid();a11y(document);
 function show(p,k){const cur=current(p);const sel=k!=null?p.inj[k]:(cur||p.inj[0]);const tot=p.inj.reduce((a,i)=>a+(parseInt(i.days)||0),0);const games=p.inj.reduce((a,i)=>a+(parseInt(i.games)||0),0);
 document.getElementById('mname').textContent=`#${p.num} ${p.he||p.name}`;document.getElementById('mname').title=p.name;document.getElementById('msub').textContent='היסטוריית פציעות במכבי חיפה';
 const rows=p.inj.map((i,n)=>{const act=!i.unk&&(!i.to||i.to>TODAY);const fc=FC[p.name+'|'+i.from];return `<tr class="${i===sel?'sel':''}" onclick="show(PLAYERS[${PLAYERS.indexOf(p)}],${n})"><td>${HE[i.t]||i.t}</td><td>${(REG[i.t]||['לא ידוע'])[0]}</td><td>${fmt(i.from)}</td><td>${fc?chip(kindFC(fc))+fc:(act&&i.to?chip('tm')+'<span class="mut">'+fmt(i.to)+'</span>':'<span class="mut">לא נמצא צפי שפורסם</span>')}</td><td>${UR[p.name+'|'+i.from]?chip('uri')+UR[p.name+'|'+i.from]:'<span class="mut">לא נמצא</span>'}</td><td class="${act?'now':''}">${i.unk?'<span class="mut">לא פורסם</span>':act?'טרם חזר':fmt(i.to)}</td><td>${i.days?dayHe(i.days):''}</td><td>${i.games}</td></tr>`}).join('');
