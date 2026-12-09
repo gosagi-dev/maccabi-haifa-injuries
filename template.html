@@ -199,7 +199,7 @@ const bars=it.map(x=>{const d=Math.round((x.b-x.a)/864e5);const col=!x.i.unk&&(!
 return `<div class="ln ${x.i.to&&x.i.to>TODAY?'fut':''}" title="${HE[x.i.t]||x.i.t} · ${fmt(x.i.from)}${x.i.to?' עד '+fmt(x.i.to):''}" onclick="show(PLAYERS[${PLAYERS.indexOf(p)}],${x.n})" style="left:${pct(x.a)}%;width:${(x.b-x.a)/span*100}%;top:${4+x.l*18}px;background:${col};${x.i===sel?'outline:2px solid #12261a':''}"></div>`}).join('');
 const nowL=`<div class="tk" style="left:${pct(T)}%;border-left:2px solid #12261a"></div>`;
 return `<div class="tlh">ציר זמן (המידע המלא בטבלה למטה): כל פס הוא פציעה. אדום פעיל, כתום ארוך, צהוב קצר. הקו השחור הוא היום.</div><div class="tl" aria-hidden="true" style="height:${lanes.length*18+30}px">${ticks}${nowL}${bars}</div>`}
-const DATA_DATE='08.12.2026';
+const DATA_DATE='09.12.2026';
 document.getElementById('chips').innerHTML=[['all','הכל'],['hurt','פצועים כרגע'],['hist','עם היסטוריית פציעות'],['clean','בלי פציעות']].map(([k,l])=>`<button type="button" class="chip ${k==='all'?'on':''}" data-f="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
 document.getElementById('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st.f=b.dataset.f;document.querySelectorAll('.chip').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});renderGrid()};
 document.getElementById('q').oninput=e=>{st.q=e.target.value;renderGrid()};
