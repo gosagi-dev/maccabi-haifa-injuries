@@ -112,7 +112,7 @@ footer{text-align:center;padding:20px;font-size:.85rem;color:#4a5d6e}footer a{co
 <div class="grid" id="grid"></div>
 <dialog id="dlg" aria-labelledby="mname"><div class="mh"><button type="button" class="x" aria-label="סגור" onclick="dlg.close()"><span aria-hidden="true">✕</span></button><h2 id="mname"></h2><small id="msub"></small></div><div class="mb" id="mbody"></div></dialog>
 </main>
-<footer>מקורות: Transfermarkt, אתר מכבי חיפה הרשמי, וחשבון X של אורי (@digitupbro). ייתכן שחסרות פציעות קלות. "צפי שפורסם" מופיע רק כשנמצא דיווח על הודעת המועדון; "חזר בפועל" לפי Transfermarkt. נתונים נכון ל־14.12.2026. המקור מסומן ליד כל צפי: רשמי, אורי, עיתונות או Transfermarkt.<p class="ftx"><b>הצהרת נגישות:</b> האתר שואף לעמוד בתקן הישראלי ת"י 5568 (WCAG 2.1 ברמה AA). אפשר לנווט במקלדת (Tab, Enter, Esc), ויש כפתור לעצירת אנימציות. נתקלת בבעיית נגישות? <a href="https://github.com/gosagi-dev/maccabi-haifa-injuries/issues">דווח כאן</a>.</p><p class="ftx"><b>פרטיות:</b> האתר סופר כניסות בעזרת GoatCounter, שירות סטטיסטיקה בלי עוגיות ובלי מידע אישי. לא נאספים שם, אימייל או כתובת IP מלאה.</p></footer>
+<footer>מקורות: Transfermarkt, אתר מכבי חיפה הרשמי, וחשבון X של אורי (@digitupbro). ייתכן שחסרות פציעות קלות. "צפי שפורסם" מופיע רק כשנמצא דיווח על הודעת המועדון; "חזר בפועל" לפי Transfermarkt. נתונים נכון ל־15.12.2026. המקור מסומן ליד כל צפי: רשמי, אורי, עיתונות או Transfermarkt.<p class="ftx"><b>הצהרת נגישות:</b> האתר שואף לעמוד בתקן הישראלי ת"י 5568 (WCAG 2.1 ברמה AA). אפשר לנווט במקלדת (Tab, Enter, Esc), ויש כפתור לעצירת אנימציות. נתקלת בבעיית נגישות? <a href="https://github.com/gosagi-dev/maccabi-haifa-injuries/issues">דווח כאן</a>.</p><p class="ftx"><b>פרטיות:</b> האתר סופר כניסות בעזרת GoatCounter, שירות סטטיסטיקה בלי עוגיות ובלי מידע אישי. לא נאספים שם, אימייל או כתובת IP מלאה.</p></footer>
 <script data-goatcounter="https://haifa-injuries.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 const PLAYERS=/*DATA*/[];
@@ -199,7 +199,7 @@ const bars=it.map(x=>{const d=Math.round((x.b-x.a)/864e5);const col=!x.i.unk&&(!
 return `<div class="ln ${x.i.to&&x.i.to>TODAY?'fut':''}" title="${HE[x.i.t]||x.i.t} · ${fmt(x.i.from)}${x.i.to?' עד '+fmt(x.i.to):''}" onclick="show(PLAYERS[${PLAYERS.indexOf(p)}],${x.n})" style="left:${pct(x.a)}%;width:${(x.b-x.a)/span*100}%;top:${4+x.l*18}px;background:${col};${x.i===sel?'outline:2px solid #12261a':''}"></div>`}).join('');
 const nowL=`<div class="tk" style="left:${pct(T)}%;border-left:2px solid #12261a"></div>`;
 return `<div class="tlh">ציר זמן (המידע המלא בטבלה למטה): כל פס הוא פציעה. אדום פעיל, כתום ארוך, צהוב קצר. הקו השחור הוא היום.</div><div class="tl" aria-hidden="true" style="height:${lanes.length*18+30}px">${ticks}${nowL}${bars}</div>`}
-const DATA_DATE='14.12.2026';
+const DATA_DATE='15.12.2026';
 document.getElementById('chips').innerHTML=[['all','הכל'],['hurt','פצועים כרגע'],['hist','עם היסטוריית פציעות'],['clean','בלי פציעות']].map(([k,l])=>`<button type="button" class="chip ${k==='all'?'on':''}" data-f="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
 document.getElementById('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st.f=b.dataset.f;document.querySelectorAll('.chip').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});renderGrid()};
 document.getElementById('q').oninput=e=>{st.q=e.target.value;renderGrid()};
